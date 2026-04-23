@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理矩陣知識庫｜司徒達賢</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--surface:#fff;--surface2:#f4f1eb;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--text:#1a1814;--text2:#5a5650;--text3:#8a8680;--accent:#2b5c3f;--accent2:#3d4f8c;--warm:#8c3d2b;--gold:#7a5c1e;--purple:#4a3880;--teal-bg:#e8f4ee;--teal-text:#1a4a30;--teal-border:#9dcfb0;--purple-bg:#eeecf8;--purple-text:#2e2368;--purple-border:#b8b0e0;--serif:'Noto Serif TC',serif;--sans:'Noto Sans TC',sans-serif;--radius:10px;--radius-lg:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#14120e;--surface:#1e1c18;--surface2:#2a2820;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--text:#ede8df;--text2:#a09890;--text3:#706860;--accent:#5cad7a;--accent2:#7a90d8;--warm:#d4785a;--gold:#c8a04a;--purple:#9080c8;--teal-bg:#0e2a1a;--teal-text:#7dd4a0;--teal-border:#2a6044;--purple-bg:#1a1630;--purple-text:#a898e0;--purple-border:#3a3060}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;min-height:100vh}
+header{background:var(--surface);border-bottom:1px solid var(--border2);padding:20px 32px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.header-left h1{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);letter-spacing:0.02em;line-height:1.3}
+.header-left .subtitle{font-size:11px;color:var(--text3);margin-top:2px;letter-spacing:0.05em}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav-btn{padding:6px 13px;border-radius:6px;cursor:pointer;font-size:13px;font-family:var(--sans);color:var(--text2);background:transparent;border:none;transition:all .15s;white-space:nowrap}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--text);color:var(--bg)}
+main{max-width:920px;margin:0 auto;padding:36px 20px 80px}
+.panel{display:none}.panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.section-heading{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px}
+.section-desc{font-size:13px;color:var(--text3);margin-bottom:22px;line-height:1.6}
+.divider{border:none;border-top:1px solid var(--border);margin:28px 0}
+
+/* Overview */
+.overview-grid{display:grid;gap:12px}
+.overview-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+.part-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;font-weight:700;flex-shrink:0;margin-top:2px}
+.p1 .part-num{background:var(--teal-bg);color:var(--teal-text)}.p2 .part-num{background:var(--purple-bg);color:var(--purple-text)}
+.p3 .part-num{background:#fef3e2;color:#6b4200}.p4 .part-num{background:#fdecea;color:#7a1f1f}
+@media(prefers-color-scheme:dark){.p3 .part-num{background:#2a1a04;color:#d4941a}.p4 .part-num{background:#2a0e0e;color:#d47070}}
+.overview-card .card-title{font-size:14px;font-weight:500;margin-bottom:4px}
+.overview-card .card-desc{font-size:13px;color:var(--text2);line-height:1.65}
+.tip-box{background:#fffbf0;border:1px solid #e8d890;border-left:3px solid #c8a040;border-radius:var(--radius);padding:12px 16px;font-size:13px;color:#6a5010;margin-top:18px;line-height:1.65}
+@media(prefers-color-scheme:dark){.tip-box{background:#1e1800;border-color:#4a3800;border-left-color:#c8a040;color:#d4b060}}
+
+/* Elements */
+.element-list{display:grid;gap:9px;margin-bottom:26px}
+.element-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;display:flex;gap:13px;align-items:flex-start}
+.element-tag{font-family:var(--serif);font-size:24px;font-weight:700;min-width:34px;margin-top:1px}
+.element-name{font-size:14px;font-weight:500;margin-bottom:3px}
+.element-desc{font-size:12px;color:var(--text2);line-height:1.6}
+.level-list{display:flex;flex-direction:column}
+.level-row{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.level-row:last-child{border-bottom:none}
+.level-num{width:26px;height:26px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px;flex-shrink:0}
+
+/* Matrix */
+.matrix-controls{display:flex;align-items:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.matrix-controls span{font-size:12px;color:var(--text3)}
+.view-btn{padding:5px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:var(--sans);border:1px solid var(--border2);background:var(--surface);color:var(--text2);transition:all .15s}
+.view-btn:hover{background:var(--surface2)}
+.view-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--border)}
+table.mx{border-collapse:collapse;width:100%;min-width:580px;background:var(--surface)}
+table.mx th,table.mx td{border:1px solid var(--border);text-align:center;font-size:12px}
+table.mx thead th{background:var(--surface2);padding:10px 6px;font-weight:500;color:var(--text2);font-size:11px}
+table.mx tbody th{background:var(--surface2);padding:8px 10px;font-size:12px;font-weight:500;text-align:left;white-space:nowrap;color:var(--text2);min-width:90px}
+table.mx .mx-cell{cursor:pointer;padding:8px 6px;transition:background .12s}
+table.mx .mx-cell:hover{background:rgba(43,92,63,0.07)}
+table.mx .mx-cell.sel{background:rgba(43,92,63,0.12);outline:1.5px solid rgba(43,92,63,0.5);outline-offset:-1.5px}
+.mx-code{font-weight:500;font-size:13px}
+.mx-badges{display:flex;justify-content:center;gap:2px;margin-top:3px}
+.b-yang{font-size:9px;background:var(--teal-bg);color:var(--teal-text);padding:1px 4px;border-radius:3px}
+.b-yin{font-size:9px;background:var(--purple-bg);color:var(--purple-text);padding:1px 4px;border-radius:3px}
+.cell-detail{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;min-height:60px}
+.cell-detail .placeholder{font-size:13px;color:var(--text3)}
+.cell-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cell-code-big{font-family:var(--serif);font-size:32px;font-weight:700}
+.cell-meta-title{font-size:14px;font-weight:500}
+.cell-meta-sub{font-size:12px;color:var(--text3)}
+.yin-yang-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.yin-yang-row{grid-template-columns:1fr}}
+.yang-box,.yin-box{border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.65}
+.yang-box{background:var(--teal-bg);border:1px solid var(--teal-border);color:var(--text)}
+.yin-box{background:var(--purple-bg);border:1px solid var(--purple-border);color:var(--text)}
+.box-label{font-size:11px;font-weight:500;margin-bottom:5px}
+.yang-box .box-label{color:var(--teal-text)}.yin-box .box-label{color:var(--purple-text)}
+
+/* Yin Yang */
+.yy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media(max-width:480px){.yy-grid{grid-template-columns:1fr}}
+.yy-card{border-radius:var(--radius-lg);padding:16px 18px;font-size:13px;line-height:1.65}
+.yy-title{font-size:15px;font-weight:500;margin-bottom:6px}
+.yy-yang{background:var(--teal-bg);border:1px solid var(--teal-border)}
+.yy-yang .yy-title{color:var(--teal-text)}
+.yy-yin{background:var(--purple-bg);border:1px solid var(--purple-border)}
+.yy-yin .yy-title{color:var(--purple-text)}
+.transition-cards{display:grid;gap:9px}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
+.tc-label{font-size:12px;font-weight:500;margin-bottom:3px}
+.tc-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.tc-green .tc-label{color:var(--accent)}.tc-purple .tc-label{color:var(--purple)}.tc-red .tc-label{color:var(--warm)}
+
+/* Examples - new layout */
+.ex-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:600px}
+@media(max-width:640px){.ex-layout{grid-template-columns:1fr}}
+.ex-sidebar{border-right:1px solid var(--border);padding-right:0;overflow-y:auto;max-height:calc(100vh - 160px);position:sticky;top:90px}
+@media(max-width:640px){.ex-sidebar{border-right:none;border-bottom:1px solid var(--border);max-height:240px;position:relative;top:0}}
+.ex-group-title{font-size:11px;font-weight:500;color:var(--text3);letter-spacing:0.05em;padding:12px 14px 5px;text-transform:uppercase;background:var(--surface2)}
+.ex-item{display:block;width:100%;text-align:left;padding:8px 14px;font-size:12px;color:var(--text2);background:none;border:none;cursor:pointer;transition:background .1s;border-bottom:1px solid var(--border);font-family:var(--sans);line-height:1.4}
+.ex-item:hover{background:var(--surface2);color:var(--text)}
+.ex-item.active{background:var(--teal-bg);color:var(--teal-text);font-weight:500}
+.ex-main{padding:0 0 0 24px}
+@media(max-width:640px){.ex-main{padding:16px 0 0}}
+.ex-placeholder{font-size:13px;color:var(--text3);padding-top:20px}
+.ex-label{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.ex-title{font-size:16px;font-weight:500;margin-bottom:12px;font-family:var(--serif)}
+.ex-text{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px}
+.ex-points{margin-bottom:16px}
+.ex-point{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.6}
+.ex-point:last-child{border-bottom:none}
+.ex-point:first-child{border-top:1px solid var(--border)}
+.code-tag{font-family:monospace;font-size:12px;color:var(--accent2);font-weight:500;min-width:110px;flex-shrink:0;padding-top:1px}
+.code-desc{color:var(--text2)}
+.ex-select-mobile{display:none;width:100%;padding:9px 12px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:13px;font-family:var(--sans);margin-bottom:14px}
+@media(max-width:640px){.ex-select-mobile{display:block}.ex-layout{display:block}.ex-sidebar{display:none}}
+
+@media(max-width:600px){header{padding:14px 14px 12px;flex-direction:column;align-items:flex-start;gap:8px}main{padding:20px 12px 60px}.header-left h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <h1>司徒達賢《管理矩陣》完整知識庫</h1>
+    <div class="subtitle">70 應用例題 · 72 欄位定義 · 陰陽兩面分析法 · 整合思維體系</div>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="showTab('overview',this)">框架概覽</button>
+    <button class="nav-btn" onclick="showTab('elements',this)">六大元素</button>
+    <button class="nav-btn" onclick="showTab('matrix',this)">管理矩陣</button>
+    <button class="nav-btn" onclick="showTab('yinyang',this)">陰陽兩面</button>
+    <button class="nav-btn" onclick="showTab('examples',this)">70 應用例題</button>
+  </nav>
+</header>
+<main>
+
+<div id="panel-overview" class="panel active">
+  <div class="section-heading">管理矩陣的思想體系</div>
+  <div class="section-desc">管理的核心本質是「整合」。管理矩陣提供了一套完整的編碼系統，讓所有管理道理都可以系統化地分析與表達。</div>
+  <div class="overview-grid">
+    <div class="overview-card p1"><div class="part-num">一</div><div><div class="card-title">管理的核心意義是整合</div><div class="card-desc">組織的出現源於合作需求。「管理」的作用在於合作系統的創建、維持與發展，核心本質可簡稱為「整合」。整合有「對象」（誰）與「標的」（什麼）兩個構面。</div></div></div>
+    <div class="overview-card p2"><div class="part-num">二</div><div><div class="card-title">管理矩陣的建構</div><div class="card-desc">以「整合標的」（六大管理元素：目環決流能資）為橫軸，「整合對象」（六個層級：總體環境→基層成員）為縱軸，再加上陰陽兩面，建構出 6×6×2 = <strong>72 個欄位</strong>的矩陣。</div></div></div>
+    <div class="overview-card p3"><div class="part-num">三</div><div><div class="card-title">72 個欄位的內容定義</div><div class="card-desc">逐一說明每個欄位的定義，涵蓋「目標與價值前提」、「環境認知」、「決策與行動」、「創價流程」、「知識與能力」、「有形與無形資源」共六大類。</div></div></div>
+    <div class="overview-card p4"><div class="part-num">四</div><div><div class="card-title">管理矩陣的例題應用（70 題）</div><div class="card-desc">以決策、規劃控制、策略、行銷、激勵、權責領導、任用培養升遷、組織設計、非正式組織、不良現象、組織生命週期、組織變革、古代領袖風範共 <strong>13 大議題 × 70 例題</strong>，示範如何用矩陣編碼分析管理現象。</div></div></div>
+  </div>
+  <div class="tip-box">核心學習方法：「爬格子」——看到任何管理現象或道理，試著把它對應到矩陣中的欄位與欄位間的因果關係，是最有效的練習方式。</div>
+</div>
+
+<div id="panel-elements" class="panel">
+  <div class="section-heading">六大管理元素（整合標的）</div>
+  <div class="section-desc">每個層級的個人、組織、環境，都可以用這六個構面來描述。管理理論的核心幾乎都與此「六大」密切相關。</div>
+  <div class="element-list">
+    <div class="element-card"><div class="element-tag" style="color:#8c3d2b">目</div><div><div class="element-name">目標與價值前提（目）</div><div class="element-desc">價值觀、人生目標、工作目標、文化、風險偏好、對各種層次心理需求的相對重視程度與優先順序等。各種「目」之衝突與妥協，是人世間的重要課題。</div></div></div>
+    <div class="element-card"><div class="element-tag" style="color:#2b5c3f">環</div><div><div class="element-name">環境認知與事實前提（環）</div><div class="element-desc">基於所接收之資訊、親身體會，以及觀察記憶等，所產生對各種事物的信念與認知。注意：「環境認知」≠「外界環境」，前者是當事人的主觀認知。</div></div></div>
+    <div class="element-card"><div class="element-tag" style="color:#1a3d7a">決</div><div><div class="element-name">決策與行動（決）</div><div class="element-desc">依「目標前提」與「事實前提」所做出的各種決策及行動。亦受到當事人所擁有的「能力」及「資源」的影響。</div></div></div>
+    <div class="element-card"><div class="element-tag" style="color:#3d2e78">流</div><div><div class="element-name">創價流程（流）</div><div class="element-desc">人類社會、各組織、各單位，以及與個人有關的「營運流程」與「管理流程」，以及溝通流程、決策流程、行動流程。</div></div></div>
+    <div class="element-card"><div class="element-tag" style="color:#7a5c1e">能</div><div><div class="element-name">知識與能力（能）</div><div class="element-desc">各種能力（包括知識、方法、技巧、體能）及對各種因果關係的掌握。此一元素也可以代表這些知能的載具——「人」。</div></div></div>
+    <div class="element-card"><div class="element-tag" style="color:#6a2020">資</div><div><div class="element-name">有形與無形資源（資）</div><div class="element-desc">從金錢、工具、土地到形象、社會關係與社會地位等；每個人的「時間」甚至「外貌」，也屬於其無形資源。</div></div></div>
+  </div>
+  <hr class="divider">
+  <div class="section-heading">六個整合對象（層級）</div>
+  <div class="section-desc">每一層級皆有其「六大管理元素」。在矩陣中以數字 1–6 表示，可細分如 5.1、5.2 等。</div>
+  <div class="level-list">
+    <div class="level-row"><div class="level-num">1</div><div><strong>總體環境</strong>：政府、法律、社會文化、科技、規則制定者</div></div>
+    <div class="level-row"><div class="level-num">2</div><div><strong>任務環境</strong>：顧客、供應商、競爭者、投資機構、上下游廠商</div></div>
+    <div class="level-row"><div class="level-num">3</div><div><strong>組織平台</strong>：本組織整體的目標、資源、流程、品牌等</div></div>
+    <div class="level-row"><div class="level-num">4</div><div><strong>機構領導</strong>：CEO、董事長等最高決策者</div></div>
+    <div class="level-row"><div class="level-num">5</div><div><strong>各級管理</strong>：部門主管、中階管理者等</div></div>
+    <div class="level-row"><div class="level-num">6</div><div><strong>基層成員</strong>：直接創造價值的執行者（醫師、教授、作業員等）</div></div>
+  </div>
+</div>
+
+<div id="panel-matrix" class="panel">
+  <div class="section-heading">管理矩陣</div>
+  <div class="section-desc">6 層級 × 6 元素 × 陰陽兩面 = 72 個欄位。點擊任一格查看陰陽面定義。</div>
+  <div class="matrix-controls">
+    <span>顯示：</span>
+    <button class="view-btn active" onclick="setView('both',this)">陰陽並列</button>
+    <button class="view-btn" onclick="setView('yang',this)">陽面</button>
+    <button class="view-btn" onclick="setView('yin',this)">陰面</button>
+  </div>
+  <div class="matrix-scroll"><table class="mx" id="matrixTable"><thead><tr id="mxHead"></tr></thead><tbody id="mxBody"></tbody></table></div>
+  <div class="cell-detail" id="cellDetail"><div class="placeholder">↑ 點擊上方任一欄位，查看該欄位的陰陽面定義</div></div>
+</div>
+
+<div id="panel-yinyang" class="panel">
+  <div class="section-heading">陰陽兩面的核心觀念</div>
+  <div class="section-desc">六大管理元素皆有陰陽兩面，是管理矩陣分析法的重要創新，可補充傳統管理教育的不足。</div>
+  <div class="yy-grid">
+    <div class="yy-card yy-yang"><div class="yy-title">陽面</div>與「正式組織」或「正式體制」有關者。書面規定、正式制度、公開流程、組織賦予的職稱與資源。</div>
+    <div class="yy-card yy-yin"><div class="yy-title">陰面</div>與「個人」或「非正式溝通與行動」有關者。個人目標、私下關係、非正式管道、個人資財與社會關係。</div>
+  </div>
+  <div class="element-card" style="margin-bottom:18px"><div><div class="element-name">陰陽並非善惡之分</div><div class="element-desc">陰陽兩者各有其存在的必要性，管理上更應重視兩者的互補與相輔相成。真實世界中「陰面」比重通常相對較大，類似海面下的冰山。傳統管理教育高度重視「陽面」，卻很少觸及「陰面」，是其重大不足之一。</div></div></div>
+  <div class="section-heading" style="font-size:15px;margin-bottom:10px">三種轉化機制</div>
+  <div class="transition-cards">
+    <div class="tc tc-green"><div class="tc-label">轉陰為陽（整合者的核心工作）</div><div class="tc-desc">號召、鼓勵、要求個人將私有的知能、資源、認同感等貢獻給組織，使其進入正式創價流程。例如：培訓提升能力（陰面能→陽面能）、建立制度凝聚向心力（陰面目→陽面目）。</div></div>
+    <div class="tc tc-purple"><div class="tc-label">轉陽為陰（正常的分配）</div><div class="tc-desc">將組織所擁有的，依制度合理分配給個別成員。例如：薪酬獎金（陽面資→陰面資）、升遷職稱（陽面資→陰面資）。</div></div>
+    <div class="tc tc-red"><div class="tc-label">以陰害陽（警示案例）</div><div class="tc-desc">將組織資源（陽面資3/4/5/6）透過陰面流程，轉為個人資產（陰面資4/5/6）。最典型的例子是貪污——「陽面資」經由「陰面流」轉為「陰面資」。</div></div>
+  </div>
+  <div class="element-card" style="margin-top:18px"><div><div class="element-name">個人職涯的陰陽循環</div><div class="element-desc">每位個人，其一生職涯可謂是「由陰而陽再回歸於陰」——帶著個人元素（陰面）加入組織，在職期間融入正式體制（陽面），退休或離職後再帶走成長後的個人元素（陰面）。</div></div></div>
+</div>
+
+<div id="panel-examples" class="panel">
+  <div class="section-heading">70 應用例題完整知識庫</div>
+  <div class="section-desc">每個例題分為「文字解說」與「矩陣編碼」兩部分。點擊左側選單切換例題。</div>
+  <select class="ex-select-mobile" onchange="showExample(this.value)">
+    <option value="">— 選擇例題 —</option>
+  </select>
+  <div class="ex-layout">
+    <div class="ex-sidebar" id="exSidebar"></div>
+    <div class="ex-main" id="exMain"><div class="ex-placeholder">請從左側選擇一個例題</div></div>
+  </div>
+</div>
+
+</main>
+<script>
+const LEVELS=[{n:'總體環境',code:'1'},{n:'任務環境',code:'2'},{n:'組織平台',code:'3'},{n:'機構領導',code:'4'},{n:'各級管理',code:'5'},{n:'基層成員',code:'6'}];
+const ELEMS=[{k:'目',c:'#8c3d2b'},{k:'環',c:'#2b5c3f'},{k:'決',c:'#1a3d7a'},{k:'流',c:'#3d2e78'},{k:'能',c:'#7a5c1e'},{k:'資',c:'#6a2020'}];
+const CELL_NAMES={'目':'目標與價值前提','環':'環境認知與事實前提','決':'決策與行動','流':'創價流程','能':'知識與能力','資':'有形與無形資源'};
+const CD={'目1':{y:'世人追求的安和樂利、有序運作、永續繁衍等「普世價值」',n:'世人及規則制定者對本身利益、權力或價值之追求'},'目2':{y:'任務環境中各機構之機構目標、價值偏好，及對長期生存、正當獲利與組織發展之追求',n:'任務環境中各機構及相關人士之個人利益與權力追求；個別消費者的產品偏好、價格敏感度'},'目3':{y:'組織目標及組織文化，包括永續、獲利、成長、使命、和諧團結等共同價值觀',n:'未見諸書面的組織文化、價值觀念，如階級或性別造成之權力距離'},'目4':{y:'為達到組織目標（目3），機構領導人要達成的目標',n:'機構領導人自己的人生目標、價值觀、信念與各種精神與物質層面的心理需求，個人品德'},'目5':{y:'在目3與目4的要求下，各級管理人的工作目標',n:'各級管理人的人生目標、價值觀、信念與各種精神與物質層面的心理需求'},'目6':{y:'配合長官之目5，基層人員的工作目標',n:'基層人員的人生目標、價值觀、信念或各種心理需求'},'環1':{y:'世人與規則制定者，經由正式管道或資訊報導所產生的對世界事物之認知',n:'世人與規則制定者，經由非正式管道產生的對世界事物之認知'},'環2':{y:'任務環境中的人或機構，經由正式管道對世界事物之認知，包括產業特性、結構、競合行為歷史',n:'任務環境中的人，經由非正式管道對競合行為及重要人物行事風格之認知'},'環3':{y:'組織平台經由正式管道或資料庫所累積或掌握之資訊',n:'組織平台經由非正式管道所累積或能掌握之資訊'},'環4':{y:'機構領導人經由正式管道對有關事物擁有之認知',n:'機構領導人經由非正式管道對有關事物擁有之認知'},'環5':{y:'各級管理人經由正式管道對有關事物擁有之認知',n:'各級管理人經由非正式管道對有關事物擁有之認知'},'環6':{y:'基層人員經由正式管道對有關事物擁有之認知',n:'基層人員經由非正式管道對有關事物擁有之認知'},'決1':{y:'規則制定者基於理性過程而產生的決策、政策及治理重點（如對貿易、環保等之規範）',n:'規則制定者基於私利而產生的決策，以及廣大世人自行採取的決策與行動'},'決2':{y:'任務環境中的機構或個人基於理性過程及陽面目2與環2產生的決策與政策',n:'任務環境中的機構或個人基於陰面目2或非正式程序產生的決策與行動'},'決3':{y:'組織平台基於陽面目3，以理性創價與利益分配原則產生的決策或政策（主要以書面記錄）',n:'組織平台基於陰面目3，或非經正式程序產生的「不成文規定」或「慣例」'},'決4':{y:'機構領導人基於目3與目4，在職掌內的所有決策，從策略到財務、人事等',n:'機構領導人基於陰面目4，願意將人生多少比重放在此組織中，包括心力投入與本身去留'},'決5':{y:'各級管理人在職掌範圍及授權範圍內的所有決策與行動',n:'各級管理人基於陰面目5，願意將人生多少比重放在此組織，包括努力程度與去留決策'},'決6':{y:'基層人員在職掌範圍及授權範圍內的所有決策與行動',n:'基層人員基於陰面目6，願意將人生多少比重放在此組織，包括努力程度與去留決策'},'流1':{y:'世界各種資源與知能的正式創價流程，及規則制定者的較正式治理流程與權責形成過程',n:'世界資源與知能在無正式制度規範下的流動、加值與交易；非制度化的互信互惠合作機制'},'流2':{y:'產業鏈及協力產業間的金流、物流、資訊流，以及廠商間交易與合作的較正式行為規範',n:'地下經濟、地下金融、非正式的廠商間私交建立及其對交易機會與條件的影響'},'流3':{y:'本組織從投入到產出的創價流程（如採購、研發、製造、銷售），及組織的管理流程（規劃、溝通、考核）',n:'創價流程中未列入正式書面規範的做法；正式規定之外的自由溝通與協調部分'},'流4':{y:'機構領導人職掌範圍內的任務，以及其以溝通、決策、指揮等方式完成任務的正式方法',n:'機構領導人在履行任務時，未完全依照正式書面規範或SOP的行動方式（可能更靈活）'},'流5':{y:'此管理人員的職掌與任務範圍，及其正式的溝通協調方式與完成任務的方法',n:'此管理人員在履行任務時，不完全依照正式規範的行動方式'},'流6':{y:'基層人員的職掌與任務範圍，主要是配合上級陽面流5的落實執行',n:'基層人員在履行任務時，行動內容不完全依照正式書面規範的部分'},'能1':{y:'世界上已納入陽面流1產業鏈的知識、科技及相關人才',n:'世界上尚未納入陽面流1產業鏈的知識、科技及人才（野有遺賢）'},'能2':{y:'已納入本產業或任務環境陽面流2的世界知識、科技及相關人才',n:'尚未納入本產業陽面流2的知識、科技及相關人才'},'能3':{y:'本企業已納入陽面流3創價流程，成為創價來源的知能、科技及相關人才',n:'本企業已擁有但尚未納入陽面流3，有待開發利用的知能、科技及人才'},'能4':{y:'機構領導人之知能，已充分發揮並納入其陽面流4者',n:'機構領導人之知能，尚未充分發揮並納入陽面流4，有待進一步發現並利用者'},'能5':{y:'此管理人員或其單位整體，已納入陽面流5的知能、辦事方法、科技等',n:'此管理人員或其單位，尚有未納入陽面流5的知能、方法、科技及人才，有待開發利用'},'能6':{y:'基層人員的知能及完成任務方法，在陽面流6中已充分發揮者',n:'基層人員的潛在（或未被組織發現）知能，尚未在陽面流6中充分發揮者'},'資1':{y:'世界上已納入陽面流1產業鏈的有形資源（土地、礦產等）及規則制定者的公眾形象地位等無形資源',n:'世界上尚未納入陽面流1的各種有形資源；規則制定者就任前或卸任後的個人資財'},'資2':{y:'已納入本產業陽面流2的有形資源（金錢、土地、設備等）及整體產業形象、各家品牌等無形資源',n:'尚未納入本產業陽面流2的有形資源；各機構領導人本身資財與聲望尚未充分用於陽面流2者'},'資3':{y:'企業的資財設備（有形）、品牌形象、聲譽、智財權、社會關係（無形），以及陽面流3產出的成品',n:'未能充分利用的資財（如閒置廠房）；未充分利用於創價流程的品牌形象、智財權等'},'資4':{y:'機構領導人能從陽面資3調用的資源，以及因身居高位而帶來的聲望與社會關係',n:'機構領導者自己或家族的財富、聲望、社會關係（及時間、儀表容貌等個人無形資源）'},'資5':{y:'組織為配合各級管理人達成目標，從陽面資3提供的預算、設備、工具，及機構賦予的職稱與榮銜',n:'各級管理人自己或家族的財富（有形），以及聲望、社會關係、儀表容貌等無形資源'},'資6':{y:'組織為配合基層人員完成任務，從陽面資3提供的預算、設備、工具，及機構的聲望',n:'基層人員自己或家族的財富、聲望與社會關係；對某些工作而言的個人儀表容貌'}};
+
+const EXAMPLES=[
+  {group:'例一：決策',items:[
+    {id:'d1',title:'中階主管的決策考慮因素',text:'中階主管在決策時，需考慮：上級交辦的目標、自己的價值觀、個人能力、可用資源、職掌範圍、達成後的獎勵，以及對以上各項的認知程度。',codes:[{c:'目3/目5',d:'依據組織目標（目3）或上級交辦給自己的目標（目5）'},{c:'陰面目5',d:'本人自己的目標或價值觀念'},{c:'陰面能5→陽面能5',d:'能力（知能與體力），願意投入工作的部分'},{c:'資5',d:'資源（設備或預算），可從陽面資3或資4取得'},{c:'流5',d:'本身在組織中的職掌範圍（從上級流4分到自己的責任區）'},{c:'陰面資5',d:'達成目標後，組織給予的獎賞（陰面資5的增加）'},{c:'環5',d:'對以上各項的認知程度：資源夠嗎？能力做得來嗎？獎勵真的有嗎？'}]},
+    {id:'d2',title:'最高領導人的決策考慮因素',text:'CEO在決策時需考慮更廣泛的內外部因素，從股東客戶期待，到全球政治經濟趨勢，以及自身的價值觀念。',codes:[{c:'目2',d:'股東、客戶的期待（任務環境）'},{c:'目5/目6',d:'幹部及員工的期待'},{c:'決2/能2/資2',d:'競爭者的做法、策略動向及其競爭潛力'},{c:'能3/資3',d:'組織的競爭優勢（有餘）與限制（不足）'},{c:'決1/環3/環4',d:'政府政策的改變，以及本身對這些決1方向的不確定性'},{c:'能1→能3',d:'世界科技發展趨勢對本公司生產與技術的含意'},{c:'目1→決1',d:'世界對環保、勞工、平權的重視趨勢，及對決1的走向影響'},{c:'陰面目4',d:'最高領導人自身的風險偏好與各種價值觀念'}]},
+    {id:'d3',title:'決策從集權到分權的程度',text:'從完全由CEO自己決定，到充分授權讓部屬參與，管理流程的設計決定了決策的集中或分散程度。',codes:[{c:'決4（純集權）',d:'CEO僅依據目3/目4、自身環4與能4，直接裁決'},{c:'環5→環4',d:'CEO請同仁提供多元資訊（環5）以豐富自己的環4，再由CEO決4'},{c:'能5→可能決4',d:'請同仁構思方案（各種可能決4）及支持理由（能5），CEO參考後決4'},{c:'環5/能5→共識決4',d:'（最分權）大家依環5/能5甚至目5，討論後由CEO整合做決4'},{c:'流4/流5（陰陽兩面）',d:'以上各種溝通商討，都是管理流程（陰陽兩面的流4、流5）的一部分'}]},
+  ]},
+  {group:'例二：規劃與控制',items:[
+    {id:'p1',title:'規劃的意義',text:'規劃的核心是上級將自身目標與行動，有系統地分配給下級落實執行，確保知能與資源足以完成任務。',codes:[{c:'目4/決4→目5/目6',d:'上級將本身目標（目4）分配給其下各個流5、流6和目5、目6'},{c:'流4→流5/流6',d:'依每人分到的責任區（流），依時間序展開形成流暢配合的行動'},{c:'決5/決6',d:'細分後的決策與行動都有其細部目標，且行動時程上先後銜接'},{c:'能5/能6/資5/資6',d:'確保大家在知能與預算、設備方面足以完成任務'},{c:'流4（能4）',d:'以上均屬高階管理流程（流4）的一部分，能做得好是能4的展現'}]},
+    {id:'p2',title:'控制（Control）的意義',text:'控制的核心是讓上級即時掌握部屬的執行狀況，以便採取行動確保目標達成。',codes:[{c:'環4',d:'讓上級知道（環4）各級同仁的執行是否偏差或落後'},{c:'決5/決6',d:'了解部屬的行動方向與速度'},{c:'資5/資6',d:'預算的使用方式及進度'},{c:'流5（稽核/資訊系統）',d:'稽核單位或資訊系統（流5）將上述資訊報告給上級（成為環4）'},{c:'陰面流5/流6→陰面環4',d:'上級也可經由非正式管道（陰面流）得知（陰面環4）資訊'},{c:'決4（最終目的）',d:'上級知道（環4）後，及時採取決4確保目標（目5/目6）達成'}]},
+  ]},
+  {group:'例三：策略',items:[
+    {id:'s1',title:'事業策略形態的描述構面',text:'描述策略的形貌或形態，是檢討目前策略、構思未來策略之起點。策略形態可由六個構面描述，都可以用管理矩陣的欄位精確編碼。',codes:[{c:'流3→資3',d:'產品線廣度與特色：內部流程（流3）所產生的產品（資3）'},{c:'目2/資2→決3',d:'目標市場：針對客戶需求（目2）與購買力（資2）選擇（決3）交易對象'},{c:'流3 vs 流2',d:'垂直整合：哪些價值活動自製（流3），哪些外購（來自任務環境2）'},{c:'資3/流3',d:'相對規模與規模經濟：規模大造成的產出（資3）優勢與效率（流3）'},{c:'流5跨1/跨2',d:'地理涵蓋範圍：部分流程（流5）跨足不同的總體環境（1）與任務環境（2）'},{c:'無形資3/能3/目3/流3',d:'競爭優勢：品牌（無形資3）、技術（能3）、組織文化（目3）、制度（流3）'}]},
+    {id:'s2',title:'制定策略的思維與行動程序',text:'策略制定需要從外部環境分析出發，依序調整組織目標、產品、流程，最後到各層級的知能資源與心態。',codes:[{c:'能4→環4/環3',d:'CEO（能4）要足以掌握外界環境（目1→資1、目2→資2）'},{c:'目3/流3',d:'調整組織在產業中的定位（陽面目3、陽面流3）'},{c:'資3→目2',d:'產品特色與廣度（資3）調整以更符合客戶需要（目2）'},{c:'流4/流5/流6',d:'在執行上，各級流程隨策略改變而調整'},{c:'能3→6/資3→6',d:'各層級知能與資源要隨未來策略調整或增強'},{c:'目3→目6',d:'大家心態與價值觀（目3到目6）也需要調整'}]},
+    {id:'s3',title:'進行攻擊性競爭行動的時機',text:'我方的攻擊行動是否容易成功，取決於競爭者的環境認知、動機、能力等狀況。',codes:[{c:'環2（不足）',d:'競爭者未能覺察我方的進攻行動（環2失靈或流5/流6失靈）'},{c:'目2/環2',d:'競爭者沒有反擊的動機（目2），或不認為此攻擊會造成重大傷害（環2）'},{c:'能2/資2（不足）',d:'競爭者沒有能力（能2）或條件（資2）反擊'},{c:'資3/目3',d:'此攻擊行動所造成我方的付出成本（對資3、目3衝擊）在可接受範圍'},{c:'環3/環4',d:'競爭者是否真如上述，也是我方的認知（環3或環4）'}]},
+    {id:'s4',title:'國際化的意義',text:'國際化的本質是改變或面對不同的總體環境與任務環境，需要調整組織的各個管理元素。',codes:[{c:'資3/能3/流3↔1/2',d:'策略是將本身條件（資3、能3、流3）動態配合總體（1）與任務環境（2）'},{c:'決1/目1/資1/能1',d:'國際化將面臨不同的政府政策（決1）、社會文化（目1）、資源（資1）、人才（能1）'},{c:'目2/資2/能2/決2',d:'顧客、供應商的價值觀（目2）、財力（資2）、能力（能2）、行事風格（決2）均不同'},{c:'流3間整合',d:'海外子公司與母公司間的配合、分權與流程整合是重大課題'}]},
+    {id:'s5',title:'策略決策中的總體環境因素',text:'從歷史演進來看，總體環境中的六大元素是互相影響而演進發展的。科技、資源、文化、制度之間存在深刻的因果關聯。',codes:[{c:'能1↔資1',d:'人類掌握的科技（能1）與可運用的資源（資1）互相為用'},{c:'能1→流1→決1',d:'技術（能1）的進步形成不同的創價流程（流1）與政治體制（決1）'},{c:'能1→能2→能3',d:'網通科技及AI從個別企業（能3）擴及產業（能2），再擴及全體人類（能1）'},{c:'環1加速演進',d:'資訊快速流通（環1）更加速了目1、決1、流1等的演進過程'}]},
+    {id:'s6',title:'總體環境六大元素的互動',text:'總體環境的主體是某個國家或文明，其特色、變化與演進對企業經營策略有根本性的影響。',codes:[{c:'資1→目1',d:'天然資源（資1）是人類賴以生存的基礎，人類依能1結合資1以滿足目1'},{c:'流1/決1→「政治法律」',d:'「結合資源與技術以滿足需求」的過程（流1）及其秩序（決1）即是「政治與法律」'},{c:'目1↔流1↔決1',d:'文化與價值觀（目1）與治理流程（流1）及決策機制（決1）互相影響'},{c:'環1→目1→決1',d:'歷史（對祖先經驗的集體認知環1）形塑了大家的價值觀（目1）與治理方式（決1）'}]},
+    {id:'s7',title:'任務環境六大元素的關聯（產業分析）',text:'任務環境類似所屬產業上下游之間的層層分工與連結，廠商對產業「六大」的了解，通常經過各種「產業分析」。',codes:[{c:'流2（產業核心）',d:'任何產業的核心都是「創價流程」（流2），每一個流2都是從上層的流1分化而來'},{c:'目2/資2/能2→流2',d:'產業的存在是為了滿足客戶需求（目2），廠商利用資源（資2）與知能（能2）完成流2'},{c:'資2/能2↔資3/能3',d:'流2、能2、資2與流3、能3、資3之間，是產業與個別廠商之間的差異'},{c:'決1↔決2',d:'資源分配到不同產業（流2）的原則，受到政治影響（決1）或市場機能（決2）決定'}]},
+    {id:'s8',title:'策略指導功能政策',text:'「策略指導功能政策」是策略管理中十分重要的一環，是各部門間決策與行動互相配合、步調一致的先決條件。',codes:[{c:'決3→決4→決5',d:'策略（決3）指導機構領導（決4），進而指導各部門（決5）配合'},{c:'決3、流3',d:'此做法是落實策略（決3、流3）的必要過程'},{c:'各決5及流5',d:'確保各部門間決策與行動互相配合、步調一致'},{c:'環5→調整決5',d:'各部門視情況（環5感知情勢）小幅修正，維持若干彈性'}]},
+    {id:'s9',title:'策略創新',text:'策略創新需要見人所未見，並使全體員工認知未來挑戰、願意接受不確定性，採取共同行動。',codes:[{c:'環4（發現）',d:'創業精神：見人所未見（環4）之需求或生存空間（決1、目2、流2等）'},{c:'目4（意志）',d:'為了可能的成功機會全力以赴不畏艱難或可能挫敗'},{c:'流3/資3/能3',d:'創造新的商業模式（流3）、新產品（資3）、利用新技術（能3）'},{c:'環5/環6→目5/目6',d:'全體員工認知到挑戰（環5、6），願意接受改革帶來的不確定性（目5、6）'},{c:'陰面目4/5/6',d:'願意放棄每個人當下的「小確幸」（陰面目4、5、6）'},{c:'陽面決5/決6',d:'願意採取共同行動（陽面決5、6）參與創新所需的改革'}]},
+    {id:'s10',title:'機構領導人的雙重角色',text:'企業領導人同時扮演「對外」（政治）與「對內」（經濟與人事）兩種角色，兩者可分可合。',codes:[{c:'目2→目3/環1/環2',d:'「對外」：維持外部投資人關係（協調目2）、關注法令（目1/決1）、提升社會形象（環1/環2）'},{c:'決3/決5/資5',d:'「對內」：制定策略（決3）、部門政策設計（決5）及資源分配（資5）'},{c:'決4→決6',d:'確保策略落實執行（落實到目6及決6）'},{c:'4.0與4.1雙首長',d:'大型企業董事長（4）與執行長（4.1）分擔，兩者決4與決4.1互相協調制衡'}]},
+  ]},
+  {group:'例四：行銷相關觀念',items:[
+    {id:'m1',title:'「交易」的意義',text:'交易是我方的產品（資3）與客戶的資金（資2）之間的交換。無論是向客戶銷售或向供應商採購，都是交易，也都有「交易成本」。',codes:[{c:'流5/流6/資5/資6→資3',d:'賣方：經由產銷流程（流5/6）及原物料（資5/6）之投入，完成成品存貨（資3）'},{c:'資3↔資2',d:'客戶以其資金（資2）與我方成品（資3）進行交換，即完成交易'},{c:'資6（供方）↔資3（買方）',d:'買方：供應商補足我方所需原料（資6），我方提供資金（資3）交換'},{c:'資5/6/能5/6（搜尋成本）',d:'了解客戶/供應商的存在、誠信（目2）與資力（資2）所投入的資源與人力，即「交易成本」'}]},
+    {id:'m2',title:'好客戶就是喜歡我們產品又付得起錢的人',text:'選擇目標市場的核心，是找出對我方產品有需求且有購買力的潛在客戶群。',codes:[{c:'目2→決2',d:'「喜歡」代表客戶的價值觀念或價值選擇（目2）影響了其採購決策（決2）'},{c:'資2（陰面）→決2',d:'「付得起錢」代表購買力（陰面資2）也影響了採購決策（決2）'},{c:'資3→目2/資2',d:'選擇目標市場：我司產品（資3）最接近哪些有購買力（資2）之客戶（2）的需求（目2）'},{c:'決3（資源分配）',d:'有效運用資源（資3）針對不同目標市場分別採取有效的促銷活動'}]},
+    {id:'m3',title:'促銷的意義',text:'企業應針對有不同環境認知、偏好與購買流程的潛在客戶，分別採取有效方式促銷，形成忠誠度。',codes:[{c:'環2（客戶認知差異）',d:'客戶中有的不知道我司存在（環2中我們不存在）、有的知道但無偏好（目2）'},{c:'決3→環2/目2→決2',d:'促銷：投入資3，採取有效決3，以影響客戶的環2（知道我們）與目2（喜歡我們）'},{c:'流5/流6（協助流程）',d:'針對客戶採購流程上的問題，運用我方流程（流5/6）協助解決'},{c:'能3/資3→目2（忠誠）',d:'通過產品設計（資3特色）及促銷，形成客戶「依賴性」與「黏著度」（目2），創造忠誠'}]},
+    {id:'m4',title:'定價',text:'定價高低影響客戶採購決策，需考慮我方產品對客戶的價值、同業競爭，以及客戶自製的可能性。',codes:[{c:'決3（定價）→決2',d:'定價（我方決3）影響顧客的採購決策（決2）及我方銷量與利潤（資3）'},{c:'資3↔目2/資2（平衡點）',d:'要考慮我方產品（資3）對客戶的價值（目2），與客戶願意付出多少（資2）的平衡'},{c:'同業資2/目2',d:'競爭者產品（該同業之資2）與客戶偏好（目2）對我方定價的影響'},{c:'客戶自製能2/資2',d:'機構客戶考慮自製（決2調整其流2）所需的成本（能2/資2），影響其採購意願'}]},
+    {id:'m5',title:'通路政策',text:'通路商屬於任務環境的一部分，可取代我方某些流程；合作關係取決於雙方目標一致與利益合理分配。',codes:[{c:'流2取代部分流3',d:'通路商（任務環境2）在其流程中，可取代我方的某些流程（流3/流5），如現場銷售、物流'},{c:'目3↔對方目3',d:'合作關係取決於雙方目標的一致（我方目3與對方管理矩陣中的目3）'},{c:'資3↔對方資3',d:'以及合作後利益的合理分配（雙方資3的增加程度）'},{c:'能3/資3互補',d:'經銷商家數及合作緊密程度，取決於雙方能力（各自能3）與資源（各自資3）的互補'},{c:'陰面無形資4',d:'雙方領導人的私交及社會關係（目4相近、共享陰面無形資4）也很重要'}]},
+    {id:'m6',title:'策略行銷',text:'由於任務環境快速變化，行銷工作必須有策略性地因應消費者行為與新興媒體的演進。',codes:[{c:'決3/決5（核心決策）',d:'產品、定價、促銷、通路等，皆為行銷方面核心的決策（決3，或行銷部門的決5）'},{c:'目2/決2/能1（快速變化）',d:'消費者消費行為（決2）與偏好（目2）不斷演進；科技進步（能1）帶來新興媒體'},{c:'決5（及早改進）',d:'必須針對這些變化趨勢，及早改進本身在行銷上的做法（決5）'},{c:'目4/環4',d:'CEO的心態（目4）與視野（環4）也應與時俱進'}]},
+    {id:'m7',title:'機構行銷（客戶為機構而非個人）',text:'從事機構行銷必須深入分析客戶組織的管理矩陣，了解其各層級的目標、認知、流程與權責。',codes:[{c:'對方有管理矩陣（X矩陣）',d:'銷售對象（X）也有其管理矩陣，必須了解並分析，再進行我方決策（決3或決5）'},{c:'X目3/X環4/5/6',d:'了解客戶的採購目標（X目3）、各級人員對我司的了解程度（X環4/5/6）'},{c:'X流5/X決4→決6',d:'採購部門與使用部門的溝通流程（X流5）及決策權限（X決4→決6之劃分）'},{c:'流3嵌入X流2',d:'若我方產品能成為客戶產銷流程（X流2）中難以替代的部分，產生「套牢」效果'}]},
+    {id:'m8',title:'對通路商與供應商也需要運用行銷觀念',text:'供應商及通路商也應像顧客一樣被視為整合對象，合作的核心是資源互補、理念相近與公平分配。',codes:[{c:'資3/無形資3（形象相近）',d:'品牌水準「門當戶對」或互補'},{c:'資3/能3（條件互補）',d:'技術、資源截長補短，共創多贏（資3、能3互補以達到雙方目3）'},{c:'環3（資訊共享）',d:'雙方數據（環3）共享，提升效率、降低成本'},{c:'流3（流程銜接）',d:'以資訊共享及管理能力為基礎，提升行動效率（包括物流、品檢、共同創新）'},{c:'目3（理念相近）',d:'雙方對「維持長期穩定互利關係」及誠信的重視程度相近'},{c:'能3（能力互補）',d:'雙方同仁知能互補，公平分配合作所創造的利益'}]},
+  ]},
+  {group:'例五：激勵',items:[
+    {id:'e1',title:'激勵員工的原理',text:'激勵的基本邏輯是：讓員工知道並相信，達成上級要求的目標，自己的人生目標將會更容易達到，並獲得各種獎勵。',codes:[{c:'環5→陰面目6',d:'主管應了解（環5）部屬的心理需求層次或現階段的人生期待（陰面目6）'},{c:'環6（讓員工相信）',d:'讓員工知道並相信（環6）：達到目標（陽面目6）後，組織會給予獎酬'},{c:'陽面資3→陰面資6',d:'給予獎酬（從陽面資3轉撥到陰面資6，例如獎金）'},{c:'決4/決5（公開讚許）',d:'或至少長官公開表示讚許（陽面決4或決5），提升無形資源'},{c:'陰面目6（如自我成長）',d:'若員工在乎的是能力成長（能6），則高挑戰任務本身就有激勵效果'}]},
+    {id:'e2',title:'可以運用的激勵方法',text:'激勵方法涵蓋物質獎勵、精神表揚、工作設計、能力培訓等多種途徑。',codes:[{c:'陰面有形資6',d:'達到目標（陽面目6）就給予物質獎勵（發獎金）'},{c:'陰面無形資6',d:'或給予精神獎勵（公開表揚）'},{c:'流6/目6（工作設計）',d:'改變工作內容（流6），調整挑戰性程度（目6）或合作程度'},{c:'能6（培訓）',d:'經由培訓提升其能力（能6）'},{c:'環6（讓他明白）',d:'讓他明白（環6）努力工作上級會知道，未來因此更有前途'},{c:'陰面資6（懲罰的反面）',d:'激勵的反面——懲罰（無法達到目6，就減少其預期陰面資6），也是方法之一'}]},
+    {id:'e3',title:'家境富有同仁的激勵',text:'激勵設計必須配合當事人的實際需求（陰面目6），對家境富有者，物質獎勵的效果可能有限。',codes:[{c:'陰面有形資6已多',d:'此人家境十分富裕（陰面有形資6已多），可能不在乎小額獎金'},{c:'陰面目6的取向',d:'其陰面目6可能不在乎陰面有形資源的增加'},{c:'環5（主管須了解）',d:'主管需了解（環5）他究竟在乎什麼'},{c:'陰面無形資6',d:'改為公開表揚（提供陰面無形資6，如社會地位）'},{c:'陰陽兩面能6',d:'或提供能力培訓（陰陽兩面的能6）'},{c:'環6（增廣見聞）',d:'或拓展其接觸面（增廣見聞，強化其環6）'}]},
+    {id:'e4',title:'銷售獎金由「團績」改為「個績」',text:'當上級無法確認每位組員的投入程度與相對貢獻時，改為個別績效制度可以提升激勵效果。',codes:[{c:'陽面目6（個別目標）',d:'原制度：當團體（很多6）達到目標（陽面目6），發放獎金（資轉移）'},{c:'環4/環5（主管認知不足）',d:'上級無法（能5）確認（環5）每位組員的投入程度（陰面決6）'},{c:'流6（分工不明確）',d:'或因分工不明確（難以劃分各人的流6），造成勞逸不均'},{c:'陰面目6',d:'各人在乎的陰面目6不同，有人搭便車'},{c:'決5（制度調整）',d:'改為每人依各自的績效（個別流6、目6之達成水準）來分配獎金（陰面資6）'}]},
+  ]},
+  {group:'例六：權責與領導',items:[
+    {id:'l1',title:'權力（職權）以及權力的來源',text:'「職權」是正式組織內的權力，其基礎是組織配合對此人目標要求水準而賦予的管理元素。',codes:[{c:'決5→決6',d:'有「職權」就是部屬須依有權力者的要求（決5），進行其決策與行動（決6）'},{c:'流6/目6',d:'包括職掌（流6）的達成與目標（目6）的完成，以及資訊的提供（豐富其環5）'},{c:'陽面資3→目6/流6',d:'有權調度資源（資3）以協助部屬達成目標，也可決定部屬陰面資6的增減'},{c:'環4→部屬評價',d:'也可以影響更高階長官認知中（環4），這位部屬的品德（陰面目6）與能力（能6）'},{c:'目5→權力來源',d:'這些「權力」的來源，基本上是配合組織對此人目標（目5）的要求水準而賦予的'}]},
+    {id:'l2',title:'責任及「負責任」',text:'組織交付的目標即是其「責任」；若目標未達成，應受到相應的懲罰，並盡全力修復——這就是「負責任」。',codes:[{c:'陽面目5（責任）',d:'組織交付的目標（陽面目5），即是其「責任」'},{c:'流4/流5（懲罰制度）',d:'若目標未達成，組織依制度（管理流程流4/5）給予適當懲罰（減少其陰面資5）'},{c:'決5（修復）',d:'目標未達成，此人也應盡全力修復或再嚐試（決5）以「收拾善後」'},{c:'決5與目5因果',d:'若目標未達成與其決策（決5）關聯不大（天災等），可不必負完全責任'}]},
+    {id:'l3',title:'權責相符',text:'授予某人目標（責任），就應配合給予相應的決策權與資源（權力）；否則「有責無權」或「有權無責」都是問題。',codes:[{c:'目5→決5（規劃）',d:'權責人針對上級賦予之目標（目5），進行規劃（決5），得知所需人力與資源'},{c:'資3/資4→資5/資6',d:'組織給予這位權責人所需的管理元素，就成為其「權力」的來源'},{c:'環5（知道責任）',d:'權責人了解（環5），若目標未達成，他會被要求「負責任」（陰面資5減損）'},{c:'家人/親信「有權無責」',d:'領導者（4）的家人或親信未被賦予目標，卻有權調度資源（資3/4），是「有權無責」的負面現象'}]},
+    {id:'l4',title:'分權與授權',text:'在動態的經營環境下，應適度分權；原則上誰有能力與及時資訊，誰就應擔負起決策的權責。',codes:[{c:'決4→決5→決6（連動）',d:'從機構領導到基層人員，其決策（決4到決6）與資源（資4到資6）分配互相連動'},{c:'能/環→決（分權原則）',d:'誰有能力（能）與及時資訊（環），誰就應擔負起決策（決）的權責'},{c:'環5（政策理解）',d:'若可能的決策者對上級的決策原則不了解（環5.3不能掌握決3/4/5的精神），授權困難'}]},
+    {id:'l5',title:'領導方式的類型',text:'「成功的領導」意謂部屬願意長期追隨。方法之一是善用激勵，方法之二是塑造共同價值觀，前者近於「法家」，後者近於「儒家」。',codes:[{c:'陽面目6/決6（服從）',d:'部屬在工作上服從命令，全力完成任務（達到陽面目6）'},{c:'陰面目6認同陰面目5',d:'從內心深處對領導者尊敬與認同（陰面目6認同陰面目5）'},{c:'環6→陰面資6（激勵法）',d:'方法一：讓部屬相信（環6）完成任務（陽面目6）後，可獲各種獎勵（陰面資6）'},{c:'陰面目5/6認同目3（儒家）',d:'方法二：設法改變部屬使其價值觀認同領導者與組織文化（陰面目5/6認同目3）'}]},
+    {id:'l6',title:'主管交辦工作時的注意事項',text:'交辦工作的完整程序包括：確保目標明確、能力資源充足、讓員工相信有獎勵、及時掌握進度。',codes:[{c:'陽面環6/陰面環6',d:'確保部屬了解（陽面及陰面的環6）其工作目標（陽面目6）'},{c:'環5→能6/資6是否足夠',d:'主管要了解（環5）部屬是否有足夠能力（陽面能6）及資源（陽面資6）'},{c:'決5（補強行動）',d:'若不足，應採取行動（決5）：縮減任務（流6）、降低要求（目6）或提升能力（能6）'},{c:'環6→陰面資6',d:'讓部屬知道（環6）完成任務可使其陰面資6有所增益'},{c:'環5（掌握進度）',d:'及時掌握（環5）部屬的工作進度（流6）及目標達成程度（目6），並據之採取行動（決5）'}]},
+    {id:'l7',title:'在師徒制中，對導師（mentor）的角色期待',text:'導師應幫助新進同仁了解自身條件、公司文化、直屬長官風格，並協助生涯規劃。',codes:[{c:'環4.5→陰面目6/能6',d:'導師應先了解（環4.5）新進同仁的人生觀價值觀（陰面目6）及知能優缺點（能6）'},{c:'環6→目3/目4',d:'向他介紹（提升環6）本公司文化（陽面目3）及領導人的想法（陽面目4）'},{c:'環6→目5/決5',d:'讓新同仁知道（環6）直屬長官的領導風格（目5、決5），指導6如何配合'},{c:'流6（非導師責任）',d:'工作職掌（流6）的說明、與其他同仁的分工及培訓，應屬直接主管（5）的責任'}]},
+    {id:'l8',title:'有智慧的「被領導者」，尤其是職場新人',text:'新進員工應採取哪些策略，讓自己在組織中穩健成長、累積資本？',codes:[{c:'陰面目6認同陽面目6',d:'努力「愛」這份工作（陰面目6認同陽面目6），盡全力完成任務（流6）'},{c:'能6/陰面目6（謙虛）',d:'努力提升知能（能6），謙虛（陰面目6）可獲來自各方的指導，有助能6提升'},{c:'陰面環6（默默觀察）',d:'默默了解（陰面環6）組織內上下各級的「六大」，作為自己目6及決6的參考'},{c:'陰面無形資6（人脈）',d:'與人為善，增加好人緣（累積陰面無形資6），選擇良師益友'},{c:'決6（非職掌不發言）',d:'非自己職掌（流6）內的事項不發表意見（決6），不傳播小道消息'}]},
+  ]},
+  {group:'例七：任用、培養與升遷',items:[
+    {id:'hr1',title:'人員任用與培養皆應配合組織需求',text:'任用與培養的重點在人員對任務相關知能的增廣，應配合其未來輪調、升遷，以及組織未來競爭優勢的需要。',codes:[{c:'流5/6、決5/6（職位確認）',d:'任職表示組織決定人員的職位（流5/6與決5/6），人員也決定（陰面決5/6）服從組織指示'},{c:'能5/6/環5/6（培養重點）',d:'任用與培養重點在人員對任務（流5/6）之知能（能5/6）及見聞（環5/6）的增廣'},{c:'流6→流5→4.8（輪調升遷）',d:'配合未來輪調或升遷（從6到5.8，或5到4.8）之需要，提升相應能力'},{c:'能3/資3（競爭優勢）',d:'配合組織未來競爭優勢（能3或資3）之需要提升能力（能5/6）'},{c:'目3（文化認同）',d:'強化其對組織文化及使命（目3）的了解（環6）與認同（陰面目6）'}]},
+    {id:'hr2',title:'何謂「管理能力」',text:'任用幹部時的標準之一是「管理能力」，其核心是能夠讓各種資源有效流動，並使部屬達成目標。',codes:[{c:'能5勝任流5/目5',d:'「能5」足以勝任所負責的工作職掌（流5），完成目標（目5）'},{c:'能5指導提升能6',d:'知道（環5）並能（能5）落實執行（決5）對部屬的指導，提升部屬知能（陽面能6）'},{c:'能5解讀環5',d:'可以正確解讀所吸收的資訊（憑能5優化或解讀環5）'},{c:'能5整合流6',d:'可以合理地為所領導的同仁（許多6），劃分並整合其工作（許多人的流6）'},{c:'能5促進決5達到目4',d:'可以有效溝通協調其他平行單位（其他5的決5），有助於大家的能5可以發揮，甚至有助於領導者目4的完成'},{c:'能5升遷潛力→能4.5',d:'「能5」有勝任更上層職位如「流4.5」所需之「能4.5」的升遷潛力'}]},
+    {id:'hr3',title:'何謂「品德」',text:'任用幹部的品德標準，包括認同組織目標、忠誠不轉陽為陰、照顧部屬、成就部屬，以及成為好公民。',codes:[{c:'陰面目5認同陽面目5',d:'認同組織賦予的工作目標（陽面目5），因而願意盡全力（陰面決5）完成職掌（陽面流5）'},{c:'陰面目5認同目3（忠誠）',d:'對組織忠誠：陰面目5認同組織目標（陽面目3），不會輕易離職（陰面決5）'},{c:'不轉陽為陰（不貪污）',d:'不將組織財物（陽面資5或資3）自行轉移（陰面流5）為自己財物（陰面資5）'},{c:'陰面目5成就部屬',d:'照顧部屬，有心（陰面目5）成就部屬任務（陽面流6/目6）之達成'},{c:'陰面目5認同陽面目1',d:'個人的價值觀（陰面目5）認同世界共同的價值觀（陽面目1），成為好公民'}]},
+    {id:'hr4',title:'何謂升遷',text:'升遷代表各種管理元素的整體提升：從職稱資源到決策權、從任務範圍到資訊掌握，以及組織對各方面的更高期待。',codes:[{c:'陽面/陰面無形資源提升',d:'升遷（如從5升到4.8）代表更高職稱（陽面無形資源）、更高社會地位（陰面無形資源）'},{c:'決5→決4.8',d:'擁有更多的決策權（從決5提升到決4.8），可以調度更多資源，影響更多人的決策'},{c:'流5→流4.8',d:'更廣的任務範圍（從流5變成流4.8），不一樣或更高的目標（目5變成目4.8）'},{c:'陰陽兩面環4.8提升',d:'升遷後接觸更多高階人士，可掌握更多正確及時的資訊（陰陽兩面環4.8）'},{c:'各方面期待更高',d:'組織對其目標（陽面目4.8）、能力（能4.8）、資訊掌握（環4.8）、投入（陰面決4.8）期待更高'}]},
+    {id:'hr5',title:'才能、品德、親信孰重——視情況而定',text:'CEO用人時，對才能、品德、親信的比重抉擇，應視企業需求與可觀察程度而定。',codes:[{c:'能4不足→需能5',d:'CEO本身在某方面能力（能4）不足，需要有此能力的幹部（能5）來協助'},{c:'品德不易觀察時最重要',d:'當幹部轉陽為陰（將陽面資5/3經陰面流5轉為陰面資5）不易被CEO察覺（環4/環3）時，品德最重要'},{c:'陰面目4→陰面流4→親信',d:'CEO有些事（基於陰面目4）需要以非正式方式（陰面流4）進行，則需親信（5.2）協助執行'}]},
+    {id:'hr6',title:'組織發展階段影響用人原則',text:'初創期最需要能力與忠誠，成長成熟後對品德的要求相對更高。',codes:[{c:'初創期：能5/陰面決5優先',d:'初創期內外情勢艱難，期待幹部能力（能5）與投入（陰面決5）要在水準以上'},{c:'初創期：品德次於忠誠',d:'規模小，CEO容易掌握（環4），資源有限（資3有限），品德不如忠誠重要'},{c:'成長後：品德要求更高',d:'組織成長後，制度完備（決3/流5/6），降低對能5依賴；可轉陽為陰的資3也多，品德更重要'},{c:'成長後：環4難以掌握',d:'組織規模大，高階領導人未必能掌握（環4）內部行為，因此品德要求（陰面目5）更高'}]},
+    {id:'hr7',title:'家族企業之傳賢或傳子',text:'傳賢或傳子的選擇，應根據企業的核心競爭優勢是依賴社會關係（資3無形）還是專業能力（能3）來決定。',codes:[{c:'品德/意願/能力優先',d:'無論傳賢或傳子，當事人的品德（陰面目4）、意願（陰面目4/4.2）與能力（能4）都是首要'},{c:'依賴網絡關係→傳子',d:'若競爭優勢依賴網絡關係（無形資3或CEO的陰面資4），傳子的優點可能比較多'},{c:'依賴專業能力→傳賢',d:'若競爭優勢依賴某些能力（能3，如技術創新），則應比較各接班人的能4水準'},{c:'兩者都重要→雙首長制',d:'兩者都重要，則家族後代擔任董事長（發揮陰面無形資4）；專業經理人擔任CEO（發揮能4）'}]},
+    {id:'hr8',title:'對外文宣以吸引理念相近的年輕人及投資大眾',text:'企業文宣除了商業目的，也可吸引認同理念的潛在員工，以及影響投資大眾的決策。',codes:[{c:'資3→環2（影響認知）',d:'企業花錢（資3）做文宣，意圖影響年輕人的認知（環2）及傳達經營理念（目3）'},{c:'目2認同目3→決2',d:'吸引認同我司理念（目2近似目3）的年輕人，願意報名甄選（決2）'},{c:'陰面目6認同目3',d:'他們成為員工後，因價值觀（陰面目6）與組織理念（目3）接近，工作投入（陰面決6）高'},{c:'環2（投資大眾）→決2',d:'上市公司的文宣也可影響投資大眾（任務環境2），使其認為本公司目3/能3/資3都很好，增加持股意願（決2）'}]},
+    {id:'hr9',title:'海外子公司總經理及財務主管之任用',text:'子公司總經理宜由當地人擔任（了解當地環境），財務主管宜由母公司派任（保持財務資訊的正確傳遞）。',codes:[{c:'子公司有Y矩陣',d:'海外子公司應有其本身的管理矩陣（Y矩陣），便於分析'},{c:'Y環4（當地人了解1/2）',d:'當地人擔任總經理（Y4），應更了解（Y環4）當地政府政策、上下游及客戶的六大'},{c:'Y目5/6認同Y目4',d:'當地人更容易讓內部員工（Y目5、6）認同總經理，總經理也更了解員工的能力與品德'},{c:'財務主管（Y5）→環3/環4',d:'母公司派去的財務主管（Y5），價值觀（Y目5）更接近母公司目標，可協助母公司了解（環3/環4）子公司實況'}]},
+    {id:'hr10',title:'中高階主管由內部培養升遷或自外界挖角',text:'兩種人才來源各有優缺點，應配合當時的策略需求與組織環境選擇。',codes:[{c:'內部升遷優點',d:'對組織文化適應與認同（陰面目5認同目3），高階更了解其能力（能5）與品德（陰面目5）'},{c:'內部升遷缺點',d:'能力（能5）可能只限於原有經營模式（舊的目3/流3），未必能勝任新方向'},{c:'外部挖角優點',d:'從外界任務環境2禮聘高手（能2→能5），其知能（能5）與見識（環5）可能是原有幹部所不及'},{c:'外部挖角缺點',d:'可能不適應組織文化（目3）、辦事方式（流5/6），或受到原有同仁（5/6）排擠（決5/6使新主管不易完成目5）'}]},
+    {id:'hr11',title:'CEO用親信，卻不許其下主管有親信',text:'CEO因有非正式行事的需要而倚重親信；若其下主管也有親信，CEO會猜測他有不可告人的私人目標。',codes:[{c:'陰面流4→需親信（5）',d:'CEO行事涉及陰面目4，或需非正式方式（陰面流4），必須有親信（5/5.2）協助執行'},{c:'陰面目5.2→保密',d:'親信應認同CEO的價值觀（陰面目5.2≈陰面目4），有能力（能5.2），且口風緊'},{c:'5.2有親信→猜測私利',d:'若親信（5.2）也有親信（5.8），CEO會猜測他也有不可告人的陰面目5.2，可能有不當行為'}]},
+    {id:'hr12',title:'用親信之弊',text:'倚重親信容易形成「共犯結構」；親信若仗勢行事，或組成派系，必然對組織造成傷害。',codes:[{c:'陰面目4→陰面流5.6',d:'長官有些事（基於陰面目4）需要有人以非正式方式（陰面流5.6）完成'},{c:'陰面資5.6（酬勞）',d:'親信必然得到若干酬勞（從陽面資3或陰面資4中，分一些到陰面資5.6）'},{c:'環5.6→長官秘密',d:'親信因此得知（環5.6）長官的某些事（與陰面目4有關）'},{c:'把柄形成共犯結構',d:'長官放任親信得到不該得到的陰面資5.6，造成5.6也有「把柄」在長官手中，形成利益結合'},{c:'派系組成→傷害組織',d:'多個親信組成「派系」（基於陰面之目的結合），必然對組織造成傷害'}]},
+    {id:'hr13',title:'大型企業與小型企業在聘任及培訓重點的不同',text:'規模不同的企業，在吸引人才的條件及培訓方向上應有所差異。',codes:[{c:'大企業：能6成長快/陰面資6高',d:'大型企業基層人員起薪較高（陰面有形資6增長），培訓好（能6成長快），企業形象佳（無形資3）'},{c:'大企業：流6碎片化',d:'但升遷不易（決4.5以上難），對策是流程細分化（流6窄而深），減少離職動機'},{c:'小企業：升遷機會多',d:'小型企業薪資較低，但若有成長機會（目3/能3），升遷機會多，陽面無形資5容易獲得'},{c:'小企業：培訓全面',d:'培訓著重更全面的能力提升（流6不要太細分），養成獨當一面的能力（能6及未來之能5）'}]},
+  ]},
+  {group:'例八：組織設計與結構',items:[
+    {id:'o1',title:'組織設計的基本概念',text:'組織設計的核心目的是確保領導者能為基層人員提供恰當的「目環決流能資」，使他們能有效創價。',codes:[{c:'4→6的六大供給',d:'確保領導者（4）能為基層（6）提供恰當的六大：有能6/資6/環6，針對清楚的流6/目6，採取決6'},{c:'依專業/目標/流程分工',d:'任務複雜或人數多時，依「能、目、流、地區、直接創價與間接創價」分工'},{c:'5為雙向節點',d:'各層級主管（5）形成「六大」在從上到下/從下到上流動的「軸線」或「節點」'},{c:'節點失靈問題',d:'若因層級太多使「六大」在流動中扭曲，導致基層無法有效創價——是組織設計的關鍵'}]},
+    {id:'o2',title:'主軸與輔軸',text:'組織中的軸線可分為直接創價的「主軸」（研發、採購、製造、銷售）與間接支援的「輔軸」（人資、財會、稽核）。',codes:[{c:'流4→流5/流6（分配任務）',d:'領導人（4）為達成目標，將任務（流4）分配到其下各單及各層級（5/6）'},{c:'主軸（直接創價）',d:'主軸包括研發、採購、製造、銷售等，直接完成最終產品與服務（資3）的流程'},{c:'輔軸（間接支援）',d:'輔軸包括人資、財會、資訊、法務、稽核等幕僚單位，協助主軸提升效能與效率'},{c:'各級主管（5）平行',d:'兩種軸線的各級主管皆為平行的「5」，下面各有其「6」'}]},
+    {id:'o3',title:'軸線失靈與組織衝突',text:'理想中六大可以完整傳遞；但實務上，上下目標衝突、資訊扭曲、能力不足，都會造成組織問題。',codes:[{c:'理想狀態：六大完整傳遞',d:'CEO的六大（3/4的目環決流能資）層層轉達到基層，基層的貢獻也能向上轉到高層'},{c:'目5/6的衝突或扭曲',d:'上下目標（目4/5/6）可能衝突或未能充分理解（環5），各級主管加入自己的詮釋（陰面目5）'},{c:'能5/6不足/環4/5/6不完整',d:'人員能力（能5/6）不如預期（環4），資訊不完整（環5/6），決策不銜接（決4/5/6）'},{c:'各軸線間的衝突',d:'各單位間目標不同或矛盾、資源搶奪、資訊扭曲，都是組織內部衝突的可能來源'}]},
+    {id:'o4',title:'大型組織之解構—組織扁平化與專案小組',text:'縮短軸線長度是解決「軸線失靈」的方法，包括組織扁平化（減少層級）與成立專案小組。',codes:[{c:'扁平化（減少層級）',d:'減少層級使責任（流5/目5）歸屬更集中，資訊（環）上下流通更快速正確，減少扭曲'},{c:'扁平化效果',d:'六大向下推動、向上轉呈的效率更好，使CEO的環4扭曲更少，整體目標（目3/4）更易達成'},{c:'專案小組（直屬高階）',d:'針對特定目標（目）與任務（流），成立的專案團隊，若直屬高階則目標（目5）及任務（流5）獨立明確'},{c:'專案小組資源自由',d:'資源（資5/6）及人力（能5/6）可由專案負責人（5）自由運用，並對成果（目5）負完全責任'}]},
+    {id:'o5',title:'大型組織之解構—事業部制及其他',text:'將大型組織解構成相對獨立的小型組織，可以減少「軸線失靈」，同時提高企業家精神與努力程度。',codes:[{c:'事業部制（劃分新單位）',d:'針對不同的目標（目4）及任務環境（2）的業務，劃分到新組織，指派新領導者（新的4）'},{c:'新的目4/流4',d:'負責新任務（新流4），達成新目標（新目4），權責分明，可減少舊組織六大的干擾'},{c:'廠房租賃等解構',d:'將大型組織中某些流程劃歸不同小團隊，CEO只要求達成利潤目標（目3/目4）'},{c:'企業家精神提升',d:'各小型團隊因為權責明確、獨立運作，整體獲利也因此提高'}]},
+    {id:'o6',title:'組織設計需要組織文化與資訊的配合',text:'組織設計的「機械思維」（流程劃分）依然是不可忽視的基礎，但也需要有機式的文化與資訊流通相互配合。',codes:[{c:'機械思維（流程劃分）',d:'組織設計基本原則是將任務（流3）細分（各種流5/6），再用「軸線」連結目3/資3/決3/環3'},{c:'有機式的文化與資訊',d:'流程分工不可能精準，需要組織文化（從目3到目6）與多方向快速資訊（環3到環6）補充'},{c:'籃球比賽的比喻',d:'「團隊默契」（陰面目、陰面流）不可少，但還是要先有戰術（陽面流），再談默契'}]},
+    {id:'o7',title:'廢封建，設郡縣——科舉制度的配套意義',text:'封建制的問題是幾代後諸侯失去認同，官僚制加科舉制才是有效的上下整合體制。',codes:[{c:'封建制（信任代替管理）',d:'天子（4）信任諸侯（5）高度認同（陰面目5≈陽面目3），讓每個5有決策權（決5）與資源控制（資5/6）'},{c:'封建失靈（幾代後）',d:'幾代後，諸侯陰面目5不再認同目3；距離也隔離了環4與環5的交流'},{c:'官僚制（集中控制）',d:'天子直接控制文官（另一種5），集中管理全國資與能；文官生計靠天子（除非貪污）'},{c:'科舉（選訓用的流3）',d:'科舉制度是文官隊伍選訓用的主要機制，是國家的「流3」（創價流程）'}]},
+  ]},
+  {group:'例九：非正式組織',items:[
+    {id:'n1',title:'非正式組織的正面功能',text:'同儕之間的互相協助與互惠的組織文化，可以補充正式組織無法徹底落實的各項功能。',codes:[{c:'流6/目6/能6/環6（正式不足）',d:'正式職權（決5）未必能徹底落實：對部屬知能培訓（能6）、文化融入（目3）、資訊增廣（環6）'},{c:'其他6協助補充',d:'單位中的同儕（其他的6），若有意願，可以協助這些事項的落實（工作方法、組織文化、見聞）'},{c:'目3（互惠文化）',d:'互相協助與互惠的組織文化（目3）所形成的非正式組織有其正面效果'},{c:'陰面→陽面資6',d:'甚至成為團隊（或組織）所共同擁有的無形資源（可以轉陰為陽的資6）'}]},
+    {id:'n2',title:'非正式組織走向派系之原因及弊端',text:'當正式組織「失能」無法提供應有的支持時，成員被迫依賴非正式組織，而後者可能演變為追求私利的派系。',codes:[{c:'環6（員工預期）',d:'成員預期（環6）組織在要求目標（陽面目6）後，能提供方法（能6）、資訊（環6）與資源（陽面資6）'},{c:'組織失能→求助同儕',d:'若「組織失能」，成員不得不求助於同儕（其他6），以期完成目標'},{c:'陰面之目（目標結合）',d:'為了回報，當事人開始認同同儕的目標（陰面目），逐漸加入非正式組織'},{c:'陰面目5/6→集體私利',d:'若非正式組織人數漸增，成為以私利（陰面目5/6）為重心的整合平台'},{c:'轉陽為陰（危害組織）',d:'集體促使大家為了共同私利行事（決5/6），形成集體轉陽為陰（陽面資3→陰面資5/6）'}]},
+    {id:'n3',title:'親信、團隊與班底',text:'有智慧的人會在職涯發展過程中，逐步建立可以配合自己的非正式人才網絡。',codes:[{c:'陰面流4（需親信）',d:'主管行事若涉及本身私人目標（陰面目4/5）或需非正式管道（陰面流）時，需要親信協助'},{c:'陰面環4/5（小道消息）',d:'親信也可提供小道消息（陰面環4或環5）'},{c:'目/能互補（建立人脈）',d:'預期升遷的幹部（5.2），應及早尋找價值觀相近（陰面目）、能力互補（能5.5/5.9）的同仁，建立私交'},{c:'班底形成',d:'這位主管若不斷升遷或負責新事業，這些人員長期成為其主要幹部，可稱之為班底'}]},
+  ]},
+  {group:'例十：組織中的不良現象',items:[
+    {id:'b1',title:'陰面元素的過度顯現',text:'當陰面元素凌駕陽面元素時，出現「讓人不敢動的人」、「有心人設計陷害績優同仁」、「主管不培養部屬以保位」等現象。',codes:[{c:'陰面資6（熟人小道消息）',d:'某些人熟人多（陰面資6），小道消息多（陰面環6豐富），對大家的決策有參考價值，造成上級「不敢動他」'},{c:'陰面環5→陰面決5→環4',d:'其他人擔心績優同仁（能5強/陰面決5強）影響上級對他們的評價（環4），於是設法編織負面謠言'},{c:'主管不培養部屬（陰面目5）',d:'主管（5）不願指導部屬提升能6，使上級認為這位主管「無可替代」（也是陰面資5），職位安穩（達到陰面目5）'}]},
+    {id:'b2',title:'組織初老期的文化與領導風格',text:'當組織開始老化，一系列的「失功能」現象會逐步出現，核心是領導人的陰面目4開始凌駕陽面目3。',codes:[{c:'陰面目4重（不願改革）',d:'領導者只重私利（陰面目4），不願做重大的決策與改革（決4不挑戰前任決3/4）'},{c:'流4/5依循老舊決3',d:'組織運作大部分依照行之有年的既有政策（決3），出現「官僚化」'},{c:'能4/5不足（上下一起混）',d:'各級主管自知能力與努力皆不足（能4/5、陰面決4/5），無法或不願要求部屬'},{c:'用人唯私/不培養能力',d:'領導者獲得任用是基於對不當文化（陰面目3）的認同；用人唯私，又不培養同仁能力（能5/6）'},{c:'靠過去資源存活',d:'組織尚能存活主要依賴過去累積的資源（有形或無形資3，或陰面無形資4）'}]},
+    {id:'b3',title:'初老期的組織現象',text:'組織初老期往往呈現：缺乏外部競爭壓力、流程持續細分化、不做不錯、懲罰消失等現象。',codes:[{c:'無外部壓力（環境友善）',d:'缺乏外部壓力，靠過去累積的品牌或關係（無形資3）及受保護的定位（流3在流2中的特殊地位）存活'},{c:'流程過度細分化',d:'不斷細分流5/6，能5/6不足只好找更多人，勞逸不均，產生無所事事的冗員（其能6遠不符陰面資6）'},{c:'人事成本大增/不培養新人',d:'人事成本大幅增加（能5/6不佳但組織持續投入資3），又不願培訓提拔能幹新人（能6無法提升）'},{c:'不做不錯/無懲罰（決/目失聯）',d:'不做（決5/6靜止）不錯（目5/6也能及格），無人對失敗負責（損及目3但陰面資仍維持原狀）'}]},
+  ]},
+  {group:'例十一：組織生命週期與組織老化',items:[
+    {id:'lc1',title:'生命週期早期：充滿朝氣的新企業',text:'蓬勃發展的組織通常出現在產業生命週期的早期，具備高度需求、競爭少、執行力強等特徵。',codes:[{c:'目2（高度需求）',d:'任務環境中的客戶（2）有高度需求（目2）'},{c:'流2（新的生存空間）',d:'產業供應鏈（流2）中有不少新的生存空間或機會'},{c:'目3/目4（理想）',d:'本組織有努力發展的理想（目3），領導人亦如此（目4及能4、決4）'},{c:'目4/目5陰陽一致',d:'領導人或高階主管願意將人生和組織成敗緊密連結（目4、目5陰陽一致）'},{c:'陽面資3有成長',d:'容易爭取外部資源（陽面資3），大家也願意將自有資源投入（陰面資4/5→陽面資3）'}]},
+    {id:'lc2',title:'組織老化過程的現象',text:'所有組織都在逐漸變老。辨識老化的關鍵指標，是陰面目4/5/6的比重開始超越陽面目3。',codes:[{c:'目3與1/2脫節',d:'組織目標（目3）與社會及市場脫節（與目1→資1、目2→資2不相配合）'},{c:'流3方向錯誤/效率不彰',d:'目3的偏差造成流3方向錯誤，而且產銷（流3到流5/6）也效率不彰'},{c:'依賴無形資3而非能3',d:'經營依賴過去累積的形象與關係（無形資3）而非真正的能力（能3）'},{c:'陰面目4比重很高',d:'領導人私心過重（陰面目4比重很高），不在乎組織未來的發展（陽面目3）'},{c:'上下交征利（陰面資搶奪）',d:'大家爭奪權與利（陰面資4/5/6），設法將陽面資3轉到陰面資4/5/6'}]},
+  ]},
+  {group:'例十二：組織變革',items:[
+    {id:'ch1',title:'變革之標的',text:'組織變革的內容應以未來策略方向之需要為最終指標，從流程、知能、資源到文化心態都可能是變革標的。',codes:[{c:'目3/流3（策略方向）',d:'組織變革的內容應以未來策略方向（目3/流3）之需要為最終指標'},{c:'能4/5/6/流4/5/6（現況不足）',d:'現有組織包括人員能力（能4/5/6）及制度流程（流4/5/6）已無法應付未來策略需要'},{c:'目3/資3（調整產品方向）',d:'調整組織目標（目3）及所提供之產品與服務（資3），甚至重新設計組織「軸線」'},{c:'能3→6/環4→6/目3→6',d:'能力（能3→6）、資源（資3→6）、各級認知（環4→6）、心態（目4→6）都可能需要調整'}]},
+    {id:'ch2',title:'變革標的之精緻分析',text:'每一個變革標的都需要更深入的分析，才能得出具體可行的改革方向。',codes:[{c:'流（流程合理化）',d:'首先分析流程（流）的合理化：自製vs外包、流程重新設計、分工與合作方式'},{c:'能4/5/6（知能提升）',d:'配合未來策略中的競爭優勢，各級人員知能（能4/5/6）應進行具體的提升'},{c:'資5/6（新設備）',d:'配合未來競爭力的新設備（資5/6），所需的知能（能4/5/6）也應強化'},{c:'目3→目6/流3→流5',d:'組織文化（目3）及各級心態（目4/5/6），以及獎懲制度，都需要配合調整'}]},
+    {id:'ch3',title:'執行過程需要更多人參與',text:'為了提高成功機率和減少阻力，應選拔有雄心、有創意、願意接受改變的同仁組成小組共同分析。',codes:[{c:'流4/決4/目4（CEO的責任）',d:'變革的思考與推動，當然是CEO的權責範圍（流4）及應進行的決策（決4）及責任（目4）'},{c:'目5/6/環5/6/能5/6（選拔標準）',d:'選拔有雄心（目）與創意（能），有潛在知能（能5/6）、有接受改變意願（陰面目5/6）、了解情勢（環5/6）的同仁'},{c:'環4（集思廣益）',d:'這些成員可以對變革方向及次序提出有價值的建議（納入環4認知中）'},{c:'減少反對（陰面目5/6）',d:'有了這些人的支持，可以減少其他人因損及既得利益（陰面目5/6）而反對（決5/6）'}]},
+    {id:'ch4',title:'組織變革可能遇到的阻力與抗拒',text:'阻力的根源是視野偏差（環）、能力不足（能）與擔心失去既得利益（陰面之資），三者共同造成心理與行動上的抗拒。',codes:[{c:'環5（認為變革沒必要）',d:'主管及幹部（5）認為（環5）此一變革（決4）沒有必要，或萬一失敗會損及各人利益（陰面目5/6/資5/6）'},{c:'能5/6不足（無力改善）',d:'組織因能力不足（能5/6）無法改善相關的流程與做法'},{c:'資3不足（設備更新貴）',d:'設備或資訊系統更新太貴，組織無力負擔（資3不足）'},{c:'陰面目5/6→決5/6反對',d:'擔心被淘汰影響前途（陰面目5/6），因此反對或刻意造成（決5/6）變革的失敗'}]},
+    {id:'ch5',title:'長官知道問題，為何不進行改革',text:'領導者明知問題所在，卻遲遲不改革，原因往往是陰面目4與既有人際關係的考量。',codes:[{c:'能5/6碎片化',d:'流程（流5/6）分得太細，造成人員知能（能5/6）碎片化，改革後無法承擔新任務'},{c:'環4（知道能5不佳但不換人）',d:'機構領導者了解（環4）主要幹部能力（能5）不佳，但若問題出在親信，就更不願大義滅親'},{c:'陰面目4（不冒風險）',d:'組織潛在危機在未來，當前目標尚可接受，領導者認為不必冒風險（損及陰面目4）'},{c:'董事/股東類似（目3/2短視）',d:'董事或股東（2）也認為只要可見未來不會發生大問題，就不支持改革'}]},
+  ]},
+  {group:'例十三：古代領袖風範',items:[
+    {id:'a1',title:'對皇帝之期待',text:'儒家對帝王的期待，核心都是「去私」——克制陰面目4的不當追求，以蒼生為念（陽面目1）來制定決策。',codes:[{c:'「存天理，去人欲」',d:'決策時，應以蒼生（總體環境）為念，降低陰面目4及對陰面資4的欲求對決4的影響'},{c:'「修身、齊家、治國、平天下」',d:'以修身開始，強調自身品德端正（克制圖利自己的陰面目4），才能治理好國家'},{c:'「察納雅言」/「以人為鏡」',d:'擴大認知範圍（環4），修正自己決策（決4）及品德與施政方針（陰陽兩面之目4/陽面目3）'},{c:'「節用愛人」',d:'減少從「陽面資3」轉移到「陰面資4」之程度；目4認同人民的陰面目1及基層人員的陰面目6'},{c:'核心：「去私」',d:'可見「去私」（組織領導人之「陰面目4」）是領導人最重要的修養'}]},
+    {id:'a2',title:'《一代宗師》：見自己、見天地、見眾生',text:'這三個境界，可以用管理矩陣完整詮釋個人成長的路徑：從認識自己，到了解組織與環境，再到為眾生服務。',codes:[{c:'見自己（個人元素）',d:'進入組織前，應常自省本身（陰面）「目環能資」等個人元素之狀態與不足'},{c:'見天地小（組織內部）',d:'進入組織後，「小天地」是對組織內各層級（3到6）「目環決流能資」的了解'},{c:'見天地大（外部環境）',d:'身為機構領導人（4）時，應對任務環境（2）及總體環境（1）各方陰陽兩面「目環決流能資」有所了解'},{c:'見眾生（服務目標）',d:'成為武林盟主後，認識到個人與組織的存在最終都是為總體環境（1）中的人群服務'},{c:'陰面目4→服務眾生',d:'當能力（能4）、資源（資4）日益增長後，重新確定人生目標（陰面目4進而指導陽面目4）是為眾生服務'}]},
+  ]},
+];
+
+let curView='both', selCell=null, selExId=null;
+
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function buildMatrix(){
+  const head=document.getElementById('mxHead');
+  head.innerHTML='<th style="background:var(--surface2);padding:8px 10px;font-size:11px;min-width:90px">層級</th>';
+  ELEMS.forEach(e=>{
+    const th=document.createElement('th');
+    th.innerHTML=`<span style="color:${e.c};font-size:14px;font-weight:700;font-family:var(--serif)">${e.k}</span>`;
+    head.appendChild(th);
+  });
+  const body=document.getElementById('mxBody');
+  body.innerHTML='';
+  LEVELS.forEach(lv=>{
+    const tr=document.createElement('tr');
+    const th=document.createElement('th');
+    th.innerHTML=`${lv.n}<br><span style="font-size:10px;color:var(--text3);font-weight:400">（${lv.code}）</span>`;
+    tr.appendChild(th);
+    ELEMS.forEach(el=>{
+      const key=el.k+lv.code;
+      const td=document.createElement('td');
+      td.className='mx-cell';
+      td.dataset.key=key;
+      let badges='';
+      if(curView==='both')badges=`<div class="mx-badges"><span class="b-yang">陽</span><span class="b-yin">陰</span></div>`;
+      else if(curView==='yang')badges=`<div class="mx-badges"><span class="b-yang">陽</span></div>`;
+      else badges=`<div class="mx-badges"><span class="b-yin">陰</span></div>`;
+      td.innerHTML=`<div class="mx-code" style="color:${el.c}">${key}</div>${badges}`;
+      td.onclick=()=>showCell(key);
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+function showCell(key){
+  if(selCell)document.querySelector(`[data-key="${selCell}"]`)?.classList.remove('sel');
+  selCell=key;
+  document.querySelector(`[data-key="${key}"]`)?.classList.add('sel');
+  const d=CD[key]||{y:'（資料準備中）',n:'（資料準備中）'};
+  const el=ELEMS.find(e=>key.startsWith(e.k));
+  const lv=LEVELS.find(l=>key.endsWith(l.code));
+  document.getElementById('cellDetail').innerHTML=`
+    <div class="cell-header">
+      <div class="cell-code-big" style="color:${el.c}">${key}</div>
+      <div><div class="cell-meta-title">${CELL_NAMES[el.k]} × ${lv.n}</div><div class="cell-meta-sub">第 ${lv.code} 層級</div></div>
+    </div>
+    <div class="yin-yang-row">
+      <div class="yang-box"><div class="box-label">陽面（正式／制度）</div>${d.y}</div>
+      <div class="yin-box"><div class="box-label">陰面（個人／非正式）</div>${d.n}</div>
+    </div>`;
+}
+
+function setView(v,btn){
+  curView=v;
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildMatrix();
+  if(selCell)setTimeout(()=>document.querySelector(`[data-key="${selCell}"]`)?.classList.add('sel'),10);
+}
+
+function buildExSidebar(){
+  const sb=document.getElementById('exSidebar');
+  const sel=document.querySelector('.ex-select-mobile');
+  sb.innerHTML='';
+  sel.innerHTML='<option value="">— 選擇例題 —</option>';
+  EXAMPLES.forEach(g=>{
+    const gt=document.createElement('div');
+    gt.className='ex-group-title';
+    gt.textContent=g.group;
+    sb.appendChild(gt);
+    const og=document.createElement('optgroup');
+    og.label=g.group;
+    g.items.forEach(item=>{
+      const btn=document.createElement('button');
+      btn.className='ex-item';
+      btn.dataset.id=item.id;
+      btn.textContent=item.title;
+      btn.onclick=()=>showExample(item.id);
+      sb.appendChild(btn);
+      const opt=document.createElement('option');
+      opt.value=item.id;
+      opt.textContent=item.title;
+      og.appendChild(opt);
+    });
+    sel.appendChild(og);
+  });
+}
+
+function showExample(id){
+  if(!id)return;
+  let ex=null;
+  EXAMPLES.forEach(g=>g.items.forEach(i=>{if(i.id===id)ex=i;}));
+  if(!ex)return;
+  selExId=id;
+  document.querySelectorAll('.ex-item').forEach(b=>{
+    b.classList.toggle('active',b.dataset.id===id);
+  });
+  const rows=ex.codes.map(c=>`<div class="ex-point"><span class="code-tag">${c.c}</span><span class="code-desc">${c.d}</span></div>`).join('');
+  document.getElementById('exMain').innerHTML=`
+    <div class="ex-label">例題</div>
+    <div class="ex-title">${ex.title}</div>
+    <div class="ex-label">文字解說</div>
+    <div class="ex-text">${ex.text}</div>
+    <div class="ex-label">管理矩陣編碼</div>
+    <div class="ex-points">${rows}</div>`;
+}
+
+buildMatrix();
+buildExSidebar();
+</script>
+</body>
+</html>
